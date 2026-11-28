@@ -74,8 +74,8 @@ export function GraphChat() {
   return (
     <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-[90vw] max-w-[480px] bg-[#0a0a0a]/95 backdrop-blur-sm border border-[#333] rounded-lg overflow-hidden">
       <div className="flex items-center justify-between px-3 py-2 border-b border-[#1a1a1a]">
-        <span className="text-xs text-[#555555]">AI assistant (Llama 3.1)</span>
-        <button onClick={() => setIsOpen(false)} className="text-[#555555] hover:text-[#e5e5e5] transition-colors">
+        <span className="text-xs text-[#737373]">AI assistant (Llama 3.3)</span>
+        <button type="button" onClick={() => setIsOpen(false)} aria-label="Close chat" className="text-[#737373] hover:text-[#e5e5e5] transition-colors">
           <X size={14} />
         </button>
       </div>
@@ -94,7 +94,7 @@ export function GraphChat() {
           className="flex-1 px-3 py-2 text-sm bg-transparent text-[#e5e5e5] placeholder-[#555555] focus:outline-none"
           disabled={isLoading}
         />
-        <button type="submit" disabled={isLoading || !input.trim()} className="px-3 py-2 text-[#555555] hover:text-[#e5e5e5] transition-colors disabled:opacity-30">
+        <button type="submit" aria-label="Send question" disabled={isLoading || !input.trim()} className="px-3 py-2 text-[#737373] hover:text-[#e5e5e5] transition-colors disabled:opacity-30">
           <Send size={14} />
         </button>
       </form>

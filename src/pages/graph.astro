@@ -1,6 +1,23 @@
 ---
+import { getCollection } from 'astro:content';
 import '../styles/globals.css';
 import GraphPage from '../components/graph/GraphPage';
+import { extraProjects, type GraphProject } from '../data/graph';
+
+// MDX projects define their own topics/connections in frontmatter; non-MDX nodes live in data/graph.ts.
+const mdxProjects: GraphProject[] = (await getCollection('projects')).map((project) => {
+  const slug = project.id.replace(/\.mdx?$/, '');
+  return {
+    id: slug,
+    label: project.data.title,
+    tagline: project.data.tagline,
+    href: `/projects/${slug}`,
+    external: false,
+    topics: project.data.topics ?? [],
+    connections: project.data.connections ?? [],
+  };
+});
+const projects = [...extraProjects, ...mdxProjects];
 ---
 
 <html lang="en" class="dark">
@@ -22,6 +39,6 @@ import GraphPage from '../components/graph/GraphPage';
     </script>
   </head>
   <body>
-    <GraphPage client:only="react" />
+    <GraphPage client:only="react" projects={projects} />
   </body>
 </html>
